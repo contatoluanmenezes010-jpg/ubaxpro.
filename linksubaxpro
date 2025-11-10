@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UbaxPro - Seu Acompanhamento Inteligente</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>UbaxPro</h1>
+    <p>Seu assistente para acompanhar Ozempic, proteínas, fibras e água.</p>
+    <a href="https://ubaxpro.netlify.app/ubaxpro_full_site.zip" class="download-btn" download>📦 Baixar App (.zip)</a>
+  </header>
+
+  <main>
+    <div class="quiz-container" id="quiz">
+      <h2>Responda o quiz rápido</h2>
+
+      <!-- Página 1 -->
+      <div class="quiz-page" data-page="1">
+        <div class="question">1. Quantas proteínas você consome por dia?</div>
+        <input type="text" placeholder="Digite sua resposta..." />
+        <div class="question">2. Você bebe pelo menos 2L de água por dia?</div>
+        <input type="text" placeholder="Sim ou Não" />
+        <button class="next-btn">Próxima</button>
+      </div>
+
+      <!-- Página 2 -->
+      <div class="quiz-page hidden" data-page="2">
+        <div class="question">3. Com que frequência aplica o Ozempic?</div>
+        <input type="text" placeholder="Ex: 1x por semana" />
+        <div class="question">4. Quantas vezes por semana faz atividade física?</div>
+        <input type="text" placeholder="Digite sua resposta..." />
+        <button class="next-btn">Próxima</button>
+      </div>
+
+      <!-- Página 3 -->
+      <div class="quiz-page hidden" data-page="3">
+        <div class="question">5. Você consome frutas diariamente?</div>
+        <input type="text" placeholder="Sim ou Não" />
+        <div class="question">6. Consome vegetais em todas as refeições?</div>
+        <input type="text" placeholder="Sim ou Não" />
+        <button class="next-btn">Próxima</button>
+      </div>
+
+      <!-- Página 4 -->
+      <div class="quiz-page hidden" data-page="4">
+        <div class="question">7. Quantas horas você dorme por noite?</div>
+        <input type="text" placeholder="Digite sua resposta..." />
+        <div class="question">8. Você costuma sentir fome fora do horário das refeições?</div>
+        <input type="text" placeholder="Sim ou Não" />
+        <button class="next-btn">Próxima</button>
+      </div>
+
+      <!-- Página 5 -->
+      <div class="quiz-page hidden" data-page="5">
+        <div class="question">9. Você sente dificuldade em seguir a dieta?</div>
+        <input type="text" placeholder="Sim ou Não" />
+        <div class="question">10. Tem acompanhamento médico regular?</div>
+        <input type="text" placeholder="Sim ou Não" />
+        <button id="finishQuiz">Finalizar Quiz</button>
+      </div>
+    </div>
+
+    <div id="payment" class="hidden">
+      <h2>Pagamento via Pix</h2>
+      <p>💰 Valor: <strong>R$29,90</strong></p>
+      <p>Pix: <strong>91981761149</strong></p>
+      
+      <!-- Botão abrir direto Pix -->
+      <button onclick="window.location.href='pix:91981761149?amount=29.90&message=Pagamento%20UbaxPro'">
+        Pagar com Pix
+      </button>
+
+      <p>Após o pagamento, envie o comprovante no WhatsApp abaixo 👇</p>
+      <button onclick="window.location.href='https://wa.me/5591981761149'">
+        Enviar Comprovante no WhatsApp
+      </button>
+
+      <a href="https://ubaxpro.netlify.app/ubaxpro_full_site.zip" class="download-btn" download>
+        📦 Baixar App (.zip)
+      </a>
+    </div>
+  </main>
+
+  <a href="https://wa.me/5591981761149" class="whatsapp-float" target="_blank">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp" />
+  </a>
+
+  <script src="app.js"></script>
+</body>
+</html>body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #004aad;
+  color: #fff;
+  text-align: center;
+}
+
+header {
+  padding: 20px;
+}
+
+.download-btn {
+  display: inline-block;
+  background-color: #000;
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+.download-btn:hover {
+  background-color: #222;
+}
+
+.quiz-container {
+  margin: 30px auto;
+  width: 90%;
+  max-width: 400px;
+}
+
+.quiz-page {
+  background-color: #fff;
+  color: #000;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.3);
+  margin-bottom: 20px;
+}
+
+button {
+  background-color: #00C853; /* Verde Pix */
+  color: #fff;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 8px;
+  margin-top: 15px;
+  cursor: pointer;
+  font-weight: bold;
+  box-shadow: 0 0 10px rgba(0, 200, 83, 0.7);
+  transition: transform 0.2s, box-shadow 0.3s;
+  animation: pulse 1.5s infinite;
+}
+
+button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(0, 200, 83, 1);
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 5px rgba(0, 200, 83, 0.5); }
+  50% { box-shadow: 0 0 20px rgba(0, 200, 83, 1); }
+  100% { box-shadow: 0 0 5px rgba(0, 200, 83, 0.5); }
+}
+
+.hidden {
+  display: none;
+}
+
+.whatsapp-float {
+  position: fixed;
+  width: 60px;
+  height: 60px;
+  bottom: 20px;
+  right: 20px;
+  background-color: #25D366;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 0 10px rgba(0,0,0,0.3);
+}
+
+.whatsapp-float img {
+  width: 35px;
+  height: 35px;
+}document.addEventListener('DOMContentLoaded', () => {
+  const pages = document.querySelectorAll('.quiz-page');
+  const finishBtn = document.getElementById('finishQuiz');
+  const paymentContainer = document.getElementById('payment');
+  let currentPage = 0;
+
+  function showPage(index) {
+    pages.forEach((page, i) => {
+      if (i === index) page.classList.remove('hidden');
+      else page.classList.add('hidden');
+    });
+  }
+
+  // Inicializa na primeira página
+  showPage(currentPage);
+
+  // Botões "Próxima"
+  const nextButtons = document.querySelectorAll('.next-btn');
+  nextButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      currentPage++;
+      showPage(currentPage);
+    });
+  });
+
+  // Botão Finalizar Quiz
+  finishBtn.addEventListener('click', () => {
+    document.getElementById('quiz').classList.add('hidden');
+    paymentContainer.classList.remove('hidden');
+  });
+});
